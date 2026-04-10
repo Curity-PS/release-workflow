@@ -121,7 +121,7 @@ jobs:
 
       - name: Create release zip
         if: ${{ steps.changelog.outputs.skipped == 'false' }}
-        run: ./gradlew createRelease -Pversion=${{ env.NEW_VERSION }}
+        run: ./gradlew createRelease -PreleaseVersion=${{ env.NEW_VERSION }}
         env:
           GITHUB_TOKEN: ${{ secrets.PACKAGE_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ github.actor }}
